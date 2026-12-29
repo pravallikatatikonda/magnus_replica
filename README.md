@@ -21,20 +21,18 @@ A web-based application built using Python, FastAPI, SQLAlchemy, and MySQL.
 
 ## Project Structure
 
-magnus_replica/
-│
-├── app/
-│   ├── main.py
-│   ├── database.py
-│   ├── models.py
-│   ├── schemas.py
-│   ├── create_tables.py
-│   ├── templates/
-│   └── static/
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
+    magnus_replica/
+    ├── app/
+    │   ├── main.py
+    │   ├── database.py
+    │   ├── models.py
+    │   ├── schemas.py
+    │   ├── create_tables.py
+    │   ├── templates/
+    │   └── static/
+    ├── requirements.txt
+    ├── .gitignore
+    └── README.md
 
 ## Installation
 
