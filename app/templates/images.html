@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Images</h1>
+
+<div class="images-container">
+
+    <h3>Upload Image</h3>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+        <label>Select File:</label>
+        <input type="file" id="imageFile" name="file" accept="image/*" required>
+
+        <button type="submit">Upload Image</button>
+    </form>
+
+    <h3>List Of Images</h3>
+
+    <div id="image-list"></div>
+
+</div>
+
+<script>
+document.getElementById("uploadForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const fileInput = document.getElementById("imageFile");
+
+    if (!fileInput.files.length) {
+        alert("Please select an image.");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    try {
+        const response = await fetch("/upload-image", {
+            method: "POST",
+            body: formData
+        });
+
+        if (response.ok) {
+            alert("Image uploaded successfully!");
+            fileInput.value = "";
+            loadImages();
+        } else {
+            alert("Image upload failed.");
+        }
+    } catch (error) {
+        alert("Unable to connect to server.");
+        console.error(error);
+    }
+});
+
+async function loadImages() {
+    const response = await fetch("/images");
+    const images = await response.json();
+
+    const container = document.getElementById("image-list");
+    container.innerHTML = "";
+
+    images.forEach(image => {
+        const div = document.createElement("div");
+        div.innerHTML = `
+            <p>${image.filename}</p>
+            <a href="${image.url}" target="_blank">Open Image</a>
+            <br>
+            <img src="${image.url}" width="150">
+        `;
+        container.appendChild(div);
+    });
+}
+
+loadImages();
+</script>
+
+{% endblock %}

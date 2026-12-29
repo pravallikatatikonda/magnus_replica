@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Multiple Tabs</h1>
+
+<div class="tabs-container">
+    <div class="tab-buttons">
+        <button onclick="openTab('plan')">Plan to Succeed</button>
+        <button onclick="openTab('unlearning')">UnLearning</button>
+        <button onclick="openTab('ways')">Ways of Unlearning</button>
+    </div>
+
+    <div id="plan" class="tab-content">
+    <h3>Plan to Succeed</h3>
+    <p>Success starts with a clear goal and a proper plan.</p>
+    <ul>
+        <li>Set clear goals.</li>
+        <li>Create a daily schedule.</li>
+        <li>Track your progress.</li>
+    </ul>
+</div>
+
+<div id="unlearning" class="tab-content" style="display:none;">
+    <h3>UnLearning</h3>
+    <p>Unlearning means letting go of outdated habits and ideas.</p>
+    <ul>
+        <li>Identify old habits.</li>
+        <li>Accept new ideas.</li>
+        <li>Be open to change.</li>
+    </ul>
+</div>
+
+<div id="ways" class="tab-content" style="display:none;">
+    <h3>Ways of Unlearning</h3>
+    <p>We can improve ourselves by learning new approaches.</p>
+    <ul>
+        <li>Practice regularly.</li>
+        <li>Learn from mistakes.</li>
+        <li>Ask questions and explore.</li>
+    </ul>
+</div>
+</div>
+
+<script>
+
+function openTab(tabId) {
+    const contents = document.querySelectorAll(".tab-content");
+    const buttons = document.querySelectorAll(".tab-buttons button");
+
+    contents.forEach(content => {
+        content.style.display = "none";
+    });
+
+    buttons.forEach(button => {
+        button.classList.remove("active");
+    });
+
+    document.getElementById(tabId).style.display = "block";
+
+    document.querySelector(
+        `.tab-buttons button[onclick="openTab('${tabId}')"]`
+    ).classList.add("active");
+}
+
+
+</script>
+{% endblock %}

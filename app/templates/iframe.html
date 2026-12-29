@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>iFrames</h1>
+
+<div class="iframe-container">
+
+    <section class="iframe-section">
+        <h3>Frame One</h3>
+        <iframe
+            src="https://www.selenium.dev/"
+            title="Selenium Website"
+            loading="lazy">
+        </iframe>
+    </section>
+
+    <section class="iframe-section">
+        <h3>Frame Two</h3>
+        <iframe
+            src="http://magnus.jalatechnologies.com/Home/Index"
+            title="Magnus Home Page"
+            loading="lazy">
+        </iframe>
+    </section>
+
+    <section class="iframe-section">
+        <h3>Frame Three</h3>
+        <iframe
+            src="https://www.youtube.com/embed/m7dSteMFhZI"
+            title="YouTube Video"
+            allowfullscreen
+            loading="lazy">
+        </iframe>
+    </section>
+
+</div>
+
+{% endblock %}

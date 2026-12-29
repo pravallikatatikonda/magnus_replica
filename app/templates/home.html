@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="welcome-container">
+
+    <div class="welcome-hero">
+        <div class="welcome-content">
+            <span class="welcome-label">EMPLOYEE MANAGEMENT PORTAL</span>
+
+            <h1>Welcome to <span>Magnus</span></h1>
+
+            <p>
+                A smarter way to manage employees, explore interactive
+                features, and organize your workspace.
+            </p>
+
+            <a href="/employees-page" class="welcome-button">
+                Get Started →
+            </a>
+        </div>
+
+        <div class="welcome-illustration">
+            <div class="illustration-circle">
+                <div class="illustration-icon">👥</div>
+            </div>
+            <div class="floating-icon icon-one">✓</div>
+            <div class="floating-icon icon-two">⚙</div>
+        </div>
+    </div>
+
+    <div class="welcome-links">
+        <a href="/employees-page" class="welcome-link">
+            <div class="link-icon">👨‍💼</div>
+            <div>
+                <h3>Employee Management</h3>
+                <p>Manage employee information and records.</p>
+            </div>
+            <span>→</span>
+        </a>
+
+        <a href="/tabs" class="welcome-link">
+            <div class="link-icon">✨</div>
+            <div>
+                <h3>Explore Features</h3>
+                <p>Discover interactive application features.</p>
+            </div>
+            <span>→</span>
+        </a>
+
+        <a href="/settings" class="welcome-link">
+            <div class="link-icon">⚙️</div>
+            <div>
+                <h3>Settings</h3>
+                <p>Customize your application experience.</p>
+            </div>
+            <span>→</span>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

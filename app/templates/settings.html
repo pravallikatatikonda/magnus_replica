@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Settings</h1>
+
+<div class="settings-container">
+
+    <div class="settings-card">
+        <h3>Appearance</h3>
+        <p>Customize how your application looks.</p>
+
+        <div class="setting-row">
+            <div>
+                <strong>Dark Mode</strong>
+                <p>Enable dark theme for the application.</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" id="darkMode">
+                <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="settings-card">
+        <h3>Font Size</h3>
+        <p>Choose your preferred text size.</p>
+
+        <select id="fontSize">
+            <option value="small">Small</option>
+            <option value="medium" selected>Medium</option>
+            <option value="large">Large</option>
+        </select>
+    </div>
+
+    <div class="settings-card">
+        <h3>Save Preferences</h3>
+        <p>Save your appearance preferences.</p>
+
+        <button type="button" onclick="saveSettings()">
+            Save Settings
+        </button>
+
+        <button type="button" class="reset-button"
+                onclick="resetSettings()">
+            Reset Settings
+        </button>
+
+      <div id="settings-message" class="settings-message">
+</div>
+
+</div>
+
+{% endblock %}

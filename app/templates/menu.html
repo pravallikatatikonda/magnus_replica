@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Menu</h1>
+
+<div class="menu-page">
+
+    <h3>Single Menus</h3>
+
+    <div class="single-menus">
+        <button onclick="selectMenu('Testing')">Testing</button>
+        <button onclick="selectMenu('Java')">Java</button>
+        <button onclick="selectMenu('.Net')">.Net</button>
+        <button onclick="selectMenu('Data Base')">Data Base</button>
+    </div>
+
+    <p id="menu-result">Select a menu option.</p>
+
+    
+<h3>Sub Menus</h3>
+
+<div class="submenu">
+
+    <details>
+        <summary>Testing</summary>
+        <ul>
+            <li onclick="selectSubMenu('Selenium')">Selenium</li>
+            <li onclick="selectSubMenu('Manual Testing')">Manual Testing</li>
+            <li onclick="selectSubMenu('DB Testing')">DB Testing</li>
+            <li onclick="selectSubMenu('Unit Testing')">Unit Testing</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary>JAVA</summary>
+        <ul>
+            <li onclick="selectSubMenu('Core Java')">Core Java</li>
+            <li onclick="selectSubMenu('Advanced Java')">Advanced Java</li>
+            <li onclick="selectSubMenu('Spring')">Spring</li>
+            <li onclick="selectSubMenu('Hibernate')">Hibernate</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary>.Net</summary>
+        <ul>
+            <li onclick="selectSubMenu('C#')">C#</li>
+            <li onclick="selectSubMenu('ASP.NET')">ASP.NET</li>
+            <li onclick="selectSubMenu('.NET Core')">.NET Core</li>
+        </ul>
+    </details>
+
+    <details>
+        <summary>Database</summary>
+        <ul>
+            <li onclick="selectSubMenu('MySQL')">MySQL</li>
+            <li onclick="selectSubMenu('Oracle')">Oracle</li>
+            <li onclick="selectSubMenu('SQL Server')">SQL Server</li>
+            <li onclick="selectSubMenu('PostgreSQL')">PostgreSQL</li>
+        </ul>
+    </details>
+
+</div>
+
+
+<script>
+
+
+function selectMenu(menu) {
+    const result = document.getElementById("menu-result");
+
+    result.textContent =
+        "You Have Selected " + menu + " Menu Option.";
+}
+
+function selectSubMenu(subMenu) {
+    const result = document.getElementById("menu-result");
+
+    result.textContent =
+        "You Have Selected " + subMenu + " Sub Menu Option.";
+}
+
+</script>
+
+{% endblock %}

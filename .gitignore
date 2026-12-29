@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+venv/
+.env
+.vscode/
+app/static/uploads/*
+*.log
+.DS_Store# Created by venv; see https://docs.python.org/3/library/venv.html
+
+SESSION_SECRET=replace_this_with_a_long_random_secret

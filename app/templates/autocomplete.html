@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Autocomplete</h1>
+
+<div class="autocomplete-container">
+
+    <h3>Single Selection</h3>
+    <label>Tags:</label>
+    <input type="text" id="single-tag" list="tag-options"
+           placeholder="Type Java...">
+
+    <datalist id="tag-options">
+        <option value="Java">
+        <option value="JavaScript">
+        <option value="Python">
+        <option value="SQL">
+        <option value="HTML">
+        <option value="CSS">
+    </datalist>
+
+    <p id="single-result"></p>
+
+    <hr>
+
+    <h3>Multiple Selection</h3>
+    <label>Tags:</label>
+    <input type="text" id="multiple-tag"
+           list="multiple-options" placeholder="Type a skill...">
+
+    <datalist id="multiple-options">
+        <option value="Java">
+        <option value="JavaScript">
+        <option value="Python">
+        <option value="SQL">
+        <option value="HTML">
+        <option value="CSS">
+    </datalist>
+
+    <button type="button" onclick="addTag()">Add</button>
+
+    <div id="selected-tags"></div>
+
+</div>
+
+<script>
+let selectedTags = [];
+
+document.getElementById("single-tag").addEventListener("change", function() {
+    document.getElementById("single-result").textContent =
+        "Selected: " + this.value;
+});
+
+function addTag() {
+    const input = document.getElementById("multiple-tag");
+    const value = input.value.trim();
+
+    if (value && !selectedTags.includes(value)) {
+        selectedTags.push(value);
+        displayTags();
+    }
+
+    input.value = "";
+}
+
+function displayTags() {
+    const container = document.getElementById("selected-tags");
+    container.innerHTML = "";
+
+    selectedTags.forEach((tag, index) => {
+        const span = document.createElement("span");
+        span.textContent = tag + " ";
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "×";
+        removeButton.type = "button";
+        removeButton.onclick = function() {
+            selectedTags.splice(index, 1);
+            displayTags();
+        };
+
+        span.appendChild(removeButton);
+        container.appendChild(span);
+    });
+}
+</script>
+{% endblock %}

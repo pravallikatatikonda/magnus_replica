@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Slider</h1>
+
+<div class="slider-container">
+
+    
+
+    <input
+        type="range"
+        id="mySlider"
+        min="1"
+        max="100"
+        value="4"
+    >
+
+    <p>Current Slider Value: <span id="currentValue">4</span></p>
+
+</div>
+
+<script>
+const slider = document.getElementById("mySlider");
+
+slider.addEventListener("input", function() {
+    document.getElementById("currentValue").textContent = slider.value;
+});
+</script>
+
+{% endblock %}

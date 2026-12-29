@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Magnus - Login</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+
+        <h1>MAGNUS</h1>
+        <h2>Sign In</h2>
+        <p>Employee Management System</p>
+
+        <form id="loginForm">
+
+            <label>Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">Sign In</button>
+
+            <p id="login-message"></p>
+
+        </form>
+
+    </div>
+
+<script>
+document.getElementById("loginForm").addEventListener(
+    "submit", async function(event) {
+
+        event.preventDefault();
+
+        const username =
+            document.getElementById("username").value;
+
+        const password =
+            document.getElementById("password").value;
+
+        const message =
+            document.getElementById("login-message");
+
+        try {
+            const response = await fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                window.location.href = "/";
+            } else {
+                message.textContent =
+                    result.detail || "Login failed";
+
+                message.style.color = "red";
+            }
+
+        } catch (error) {
+            message.textContent = "Unable to connect to server.";
+            message.style.color = "red";
+        }
+    }
+);
+</script>
+
+</body>
+</html>

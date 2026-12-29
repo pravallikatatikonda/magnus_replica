@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Links</h1>
+
+<div class="links-container">
+
+    <details class="link-section" open>
+        <summary>Working Links</summary>
+        <div class="link-content">
+            <a href="http://www.workinglinks.co.uk/" target="_blank">Working Links</a>
+            <a href="https://www.google.co.in/" target="_blank">Google</a>
+            <a href="http://jalatechnologies.com/" target="_blank">Jala Technologies</a>
+        </div>
+    </details>
+
+    <details class="link-section">
+        <summary>Broken Links</summary>
+        <div class="link-content">
+            <a href="https://magnus.jalatechnologies.com/Home/www.brokenlinkcheck.com/" target="_blank">Broken Link 1</a>
+            <a href="https://magnus.jalatechnologies.com/Home/www.brokenlinkcheck.com/" target="_blank">Broken Link 2</a>
+        </div>
+    </details>
+
+    <details class="link-section">
+        <summary>Image Links</summary>
+        <div class="image-links">
+
+            <a href="http://www.growictech.com/" target="_blank">
+                <img src="https://magnus.jalatechnologies.com/Content/img/growic-technologies.jpg" alt="Growic">
+                <span>Growic Link</span>
+            </a>
+
+            <a href="https://www.linkedin.com/uas/login" target="_blank">
+                <img src="https://magnus.jalatechnologies.com/Content/img/linkedin.png" alt="LinkedIn">
+                <span>LinkedIn Link</span>
+            </a>
+
+            <a href="https://www.google.co.in/" target="_blank">
+                <img src="https://magnus.jalatechnologies.com/Content/img/google-logo.jpg" alt="Google">
+                <span>Google Link</span>
+            </a>
+
+            <a href="http://jalatechnologies.com/" target="_blank">
+                <img src="https://magnus.jalatechnologies.com/Content/img/jala-tech-logo.png" alt="Jala">
+                <span>Jala Technologies Link</span>
+            </a>
+
+        </div>
+    </details>
+
+    <details class="link-section">
+        <summary>Status Codes</summary>
+        <div class="link-content">
+            <a href="http://www.restapitutorial.com/httpstatuscodes.html" target="_blank">200 - OK</a>
+            <a href="/ErrorHandler/RedirectPermanently" target="_blank">301 - Redirect Permanently</a>
+            <a href="/ErrorHandler/NotFound" target="_blank">404 - Not Found</a>
+            <a href="/ErrorHandler/InternalServerError" target="_blank">500 - Internal Server Error</a>
+        </div>
+    </details>
+
+</div>
+
+{% endblock %}

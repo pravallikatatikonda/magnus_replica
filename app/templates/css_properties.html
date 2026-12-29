@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>CSS Properties</h1>
+
+<div class="css-properties-container">
+
+    <!-- Links -->
+    <details class="css-property-section" open>
+        <summary>Links</summary>
+        <div class="property-content">
+            <a href="http://www.growictech.com/" target="_blank">Growic Technologies</a>
+            <a href="https://www.linkedin.com/uas/login" target="_blank">LinkedIn</a>
+            <a href="https://www.google.co.in/" target="_blank">Google</a>
+            <a href="https://www.growictech.com:2096/" target="_blank">Growic cPanel</a>
+            <a href="http://www.restapitutorial.com/httpstatuscodes.html" target="_blank">REST API Status Codes</a>
+        </div>
+    </details>
+
+    <!-- Labels -->
+    <details class="css-property-section">
+        <summary>Labels</summary>
+        <div class="property-content label-content">
+            <span class="label default-label">Default</span>
+            <span class="label primary-label">Primary</span>
+            <span class="label success-label">Success</span>
+            <span class="label info-label">Info</span>
+            <span class="label warning-label">Warning</span>
+            <span class="label danger-label">Danger</span>
+        </div>
+    </details>
+
+    <!-- Buttons -->
+    <details class="css-property-section">
+        <summary>Buttons</summary>
+        <div class="property-content button-content">
+            <button class="demo-button default-button">Default</button>
+            <button class="demo-button primary-button">Primary</button>
+            <button class="demo-button success-button">Success</button>
+            <button class="demo-button info-button">Info</button>
+            <button class="demo-button warning-button">Warning</button>
+            <button class="demo-button danger-button">Danger</button>
+        </div>
+    </details>
+
+    <!-- Alerts -->
+    <details class="css-property-section">
+        <summary>Alerts</summary>
+        <div class="property-content">
+            <div class="alert success-alert">
+                <strong>Success!</strong> This is a success alert.
+            </div>
+            <div class="alert info-alert">
+                <strong>Info!</strong> This is an information alert.
+            </div>
+            <div class="alert warning-alert">
+                <strong>Warning!</strong> This is a warning alert.
+            </div>
+            <div class="alert danger-alert">
+                <strong>Danger!</strong> This is a danger alert.
+            </div>
+        </div>
+    </details>
+
+    <!-- Progress Bars -->
+    <details class="css-property-section">
+        <summary>Progress Bars</summary>
+        <div class="property-content">
+
+            <p>40% Complete</p>
+            <div class="progress">
+                <div class="progress-fill progress-success" style="width: 40%;">40%</div>
+            </div>
+
+            <p>20% Complete</p>
+            <div class="progress">
+                <div class="progress-fill progress-primary" style="width: 20%;">20%</div>
+            </div>
+
+            <p>60% Complete</p>
+            <div class="progress">
+                <div class="progress-fill progress-warning" style="width: 60%;">60%</div>
+            </div>
+
+            <p>80% Complete</p>
+            <div class="progress">
+                <div class="progress-fill progress-danger" style="width: 80%;">80%</div>
+            </div>
+
+        </div>
+    </details>
+
+</div>
+
+{% endblock %}

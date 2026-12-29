@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Collapsible Content</h1>
+
+<div class="collapse-container">
+
+    <h3>Single Collapse</h3>
+
+    <div class="single-collapse">
+        <details name="single-accordion">
+            <summary>Know your goals and Prioritize Wisely</summary>
+            <p>Set clear goals and prioritize important tasks to achieve success.</p>
+        </details>
+
+        <details name="single-accordion">
+            <summary>Be focused and Eliminate Distractions</summary>
+            <p>Stay focused on your work and avoid unnecessary distractions.</p>
+        </details>
+
+        <details name="single-accordion">
+            <summary>Choose the right mentor to Succeed in career</summary>
+            <p>Learn from experienced people who can guide your career growth.</p>
+        </details>
+
+    </div>
+
+    <h3>Multiple Collapse</h3>
+
+    <div class="multiple-collapse">
+        <details>
+            <summary>Collaborate with Colleagues</summary>
+            <p>Work together, share ideas and support your team members.</p>
+        </details>
+
+        <details>
+            <summary>Learn Anything Quickly</summary>
+            <p>Practice regularly and break complex topics into smaller steps.</p>
+        </details>
+
+        <details>
+            <summary>Reasons People Give Up on Their Goals Too Early</summary>
+            <p>Lack of planning, motivation and consistency can prevent people from reaching goals.</p>
+        </details>
+
+        <details>
+            <summary>Signs of Settling For Less In Life</summary>
+            <p>Avoiding challenges and ignoring personal growth can limit your potential.</p>
+        </details>
+    </div>
+
+</div>
+
+{% endblock %}

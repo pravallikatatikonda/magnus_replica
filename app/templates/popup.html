@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Popups</h1>
+
+<div class="popup-container">
+
+    <details class="popup-section" open>
+        <summary>Simple Popups</summary>
+        <div class="popup-actions">
+            <button onclick="alert('Popup One')">Popup One</button>
+            <button onclick="alert('Popup Two')">Popup Two</button>
+            <button onclick="alert('Popup Three')">Popup Three</button>
+        </div>
+    </details>
+
+    <details class="popup-section">
+        <summary>Window Popups</summary>
+        <div class="popup-actions">
+            <button onclick="window.open('/', 'popupOne', 'width=500,height=400')">Popup Duplicate</button>
+            <button onclick="window.open('/tabs', '_blank')">Duplicate Tab</button>
+            <button onclick="window.open('/', 'popupWindow', 'width=600,height=450')">In Windows Popup</button>
+        </div>
+    </details>
+
+    <details class="popup-section">
+        <summary>JavaScript Dialogs</summary>
+        <div class="popup-actions">
+            <button onclick="alert('This is an Alert Box')">Alert Box</button>
+            <button onclick="showConfirm()">Confirm Box</button>
+            <button onclick="showPrompt()">Prompt</button>
+        </div>
+    </details>
+
+    <p id="popup-result"></p>
+
+</div>
+
+<script>
+function showConfirm() {
+    const result = confirm("Are you sure?");
+    document.getElementById("popup-result").textContent =
+        result ? "You clicked OK." : "You clicked Cancel.";
+}
+
+function showPrompt() {
+    const name = prompt("Please enter your name:");
+
+    document.getElementById("popup-result").textContent =
+        name === null ? "You cancelled the prompt." :
+        "Hello, " + name + "!";
+}
+</script>
+
+{% endblock %}
