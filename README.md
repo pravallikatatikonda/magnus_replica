@@ -38,17 +38,17 @@ A web-based application built using Python, FastAPI, SQLAlchemy, and MySQL.
 
 1. Clone the repository:
 
-git clone https://github.com/pravallikatatikonda/magnus_replica.git
+       git clone https://github.com/pravallikatatikonda/magnus_replica.git
 
 2. Navigate to the project folder:
 
-cd magnus_replica
+        cd magnus_replica
 
 3. Create and activate a virtual environment.
 
 4. Install dependencies:
 
-pip install -r requirements.txt
+        pip install -r requirements.txt
 
 5. Configure your database credentials in a .env file.
 
